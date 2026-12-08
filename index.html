@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>PATH Departures</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="board">
+  <header class="board-head">
+    <h1 id="stationName">Grove Street</h1>
+    <div class="clock" id="clock">--:--</div>
+    <p class="status" id="statusLine"></p>
+  </header>
+
+  <button class="picker-button" id="pickerButton" type="button">
+    <span class="picker-label">Change station</span>
+    <span class="picker-current" id="pickerCurrent">Grove Street</span>
+    <span class="picker-chevron" aria-hidden="true">&#9662;</span>
+  </button>
+
+  <section class="hero" id="hero" aria-live="polite">
+    <p class="hero-kicker">Next train</p>
+    <div class="hero-row">
+      <div class="hero-count"><span id="heroMinutes">&ndash;</span><span class="hero-min" id="heroMinUnit">min</span></div>
+      <div class="hero-dir"><span class="hero-dir-kicker">Heading to</span><span id="heroDir">&ndash;</span></div>
+    </div>
+    <p class="hero-dest"><span class="chip" id="heroChip"></span><span id="heroHeadSign">&ndash;</span></p>
+    <p class="hero-arrives" id="heroArrives"></p>
+  </section>
+
+  <section class="group" id="groupNY">
+    <h2>To New York</h2>
+    <ul class="trains" id="listNY"></ul>
+    <p class="empty" id="emptyNY" hidden>No trains listed right now</p>
+  </section>
+
+  <section class="group" id="groupNJ">
+    <h2>To New Jersey</h2>
+    <ul class="trains" id="listNJ"></ul>
+    <p class="empty" id="emptyNJ" hidden>No trains listed right now</p>
+  </section>
+
+  <button class="refresh" id="refreshButton" type="button">Refresh</button>
+
+  <footer class="board-foot">
+    <span id="updatedLine">Port Authority PATH</span>
+    <span id="versionLine">board v8</span>
+  </footer>
+</main>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Choose station">
+    <div class="sheet-head">
+      <h2>Choose station</h2>
+      <button id="sheetClose" type="button">Close</button>
+    </div>
+    <ul class="station-list" id="stationList"></ul>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

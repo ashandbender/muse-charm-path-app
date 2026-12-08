@@ -1,0 +1,96 @@
+# AGENTS.md — notes for an AI agent picking up this repo
+
+## What this repo is
+
+A portable, standalone copy of a PATH departures board. It shows live
+next-train times for a Port Authority Trans-Hudson (PATH) station, defaulting
+to Grove Street (Jersey City). Plain HTML/CSS/JS plus a tiny Node server.
+No framework, no build step, no npm dependencies.
+
+## Clone and run
+
+```bash
+git clone https://github.com/OWNER/grove-street-path.git
+cd grove-street-path
+node server.js
+```
+
+(Replace `OWNER` with the GitHub account the repo was pushed to.)
+
+- Requires **Node 18+** (`node --version` to check). No `npm install` — there
+  are no dependencies.
+- The server listens on port **3000** by default. Override with
+  `PORT=8080 node server.js`.
+- Open **http://localhost:3000** in a browser. That is the whole install.
+
+## How the feed is fetched
+
+- Live data comes from the Port Authority real-time feed:
+  `https://www.panynj.gov/bin/portauthority/ridepath.json`
+- That feed sends **no CORS headers**, so a browser page cannot fetch it
+  directly. `server.js` fetches it server-side and serves it back to the
+  page at `GET /api/departures?station=GRV`. The server exists for this
+  proxying; do not remove it and do not point the page at the feed URL
+  directly.
+- The server caches the feed for 15 seconds in memory. The page refreshes
+  every 30 seconds while open.
+
+## File map
+
+| File | What it does |
+| --- | --- |
+| `server.js` | Dependency-free Node server (built-in `http` + global `fetch`). Serves static files and `GET /api/departures?station=<CODE>`, which returns `{ station, updatedAt, destinations }` from the live feed. |
+| `index.html` | Board markup: header (station name, clock), station picker button, hero next-train section, `To New York` / `To New Jersey` groups, Refresh button, footer, station picker sheet. |
+| `app.js` | All client logic: fetching `/api/departures`, hero + group rendering, countdown ticking, stale-train rule, in-page station picker (localStorage), geolocation nearest-station on load. |
+| `styles.css` | Dark theme, near-black background, large type. Responsive: centred narrow column on wide screens. |
+| `README.md` | Human-facing docs: how to run, how the feed works, board rules. |
+| `.gitignore` | `node_modules`, `.DS_Store`. |
+
+## Board rules — do not change these
+
+These behaviours are deliberate and were fixed after real-world testing
+against the live feed. Do not "improve" them without being asked.
+
+1. **Feed-only.** Show exactly what the feed lists. Never invent, estimate,
+   or derive a train from neighbouring stations, even if a direction looks
+   empty.
+2. **Stale-train drop (60 seconds).** Drop any train more than 60 seconds
+   past its arrival time, where arrival = fetch time + `secondsToArrival`.
+   The feed sometimes keeps reporting a departed train as `"0 min"`; that
+   train must disappear, not linger.
+3. **"Due" only within ±60s.** `Due` shows only within 60 seconds either
+   side of arrival. Trains with no ETA (e.g. `"Delayed"`) still show, using
+   the feed's own wording.
+4. **Empty direction stays visible.** If a direction has no trains, keep its
+   heading and show an honest "No trains listed right now" note. Never hide
+   the heading.
+5. **Hero = soonest upcoming train overall**, big countdown on the left,
+   big direction on the right (`Heading to NYC` for `ToNY`,
+   `Heading to NJ` for `ToNJ`).
+6. **Station picker is in-page.** A large button opens a list of all 13
+   stations as tappable rows. Do not replace it with a native `<select>` —
+   the host dropdown does not work reliably on small touch devices.
+7. **Manual pick wins.** A station picked by hand is saved in
+   `localStorage` and wins over geolocation. Geolocation on load picks the
+   nearest station only when no manual pick is stored; if geolocation is
+   denied/unavailable, stay on Grove Street and say so briefly.
+
+## How to verify it works
+
+```bash
+node server.js &
+curl -s "http://localhost:3000/api/departures?station=GRV"
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/
+kill %1
+```
+
+- The first `curl` must return JSON with `station: "GRV"` and live
+  destinations (each with `messages` carrying `headSign`,
+  `arrivalTimeMessage`, `secondsToArrival`). If it returns an error, the
+  feed is unreachable — check network access to `panynj.gov` before
+  changing code.
+- The second `curl` must return `200` and the page HTML.
+- Open http://localhost:3000 in a browser and confirm: the hero shows the
+  next train with a countdown, both direction groups render, the station
+  picker opens and switches station, and Refresh updates the "updated"
+  time in the footer.
