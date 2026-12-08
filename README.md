@@ -151,6 +151,7 @@ PORT=8080 node server.js
 | `app.js` | All client logic: fetching, countdowns, stale-train rule, picker, geolocation. |
 | `styles.css` | Dark theme, large type, responsive narrow column. |
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
+| `LICENSE` | MIT License. |
 | `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
 | `assets/` | Images used by the README: Scarlett artwork, the Ash & Scarlett portrait, and Muse / Charm product photos. |
 
