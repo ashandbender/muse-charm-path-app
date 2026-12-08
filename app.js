@@ -237,29 +237,69 @@ function pickStation(code) {
   loadDepartures();
 }
 
-// ---- geolocation: nearest station on load, Grove Street fallback ----
+// ---- geolocation: live read only, never a cached position ----
 
-function locateOnLoad() {
-  if (manualPick) return;
-  if (!('geolocation' in navigator)) {
-    setStatus('Location unavailable — showing Grove Street');
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { station: n, miles } = nearestStation(
-        pos.coords.latitude,
-        pos.coords.longitude,
-      );
-      if (n.code !== station) {
-        station = n.code;
-        loadDepartures();
-      }
-      setStatus(`Nearest station: ${n.name} (${miles.toFixed(1)} mi)`);
-    },
-    () => setStatus('Location unavailable — showing Grove Street'),
-    { timeout: 10000, maximumAge: 120000 },
+// A live location read. maximumAge: 0 means the browser must take a fresh
+// fix — a stale cached position is not good enough for picking a station.
+function getLivePosition() {
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) {
+      reject(new Error('geolocation unsupported'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      timeout: 10000,
+      maximumAge: 0,
+      enableHighAccuracy: true,
+    });
+  });
+}
+
+function applyPosition(pos) {
+  const { station: n, miles } = nearestStation(
+    pos.coords.latitude,
+    pos.coords.longitude,
   );
+  const changed = n.code !== station;
+  station = n.code;
+  setStatus(`Nearest station: ${n.name} (${miles.toFixed(1)} mi)`);
+  return changed;
+}
+
+// "Use my location" button. The fix: wait for the fresh location result
+// BEFORE fetching departures. The old behaviour fetched from the stored
+// station while the locate was still pending, so the board could show the
+// wrong station's trains. If the locate fails, say so honestly on screen
+// and keep the old station — fetch nothing, change nothing.
+async function locateNow() {
+  const btn = $('locateButton');
+  btn.disabled = true;
+  setStatus('Finding your location…');
+  try {
+    const pos = await getLivePosition();
+    // A fresh locate wins over a stored manual pick.
+    manualPick = false;
+    localStorage.removeItem(STORE_KEY);
+    applyPosition(pos);
+    await loadDepartures(); // only now, with the fresh station set
+  } catch (err) {
+    setStatus(
+      `Couldn't get your location — still showing ${stationByCode(station).name}. Check location permission and try again.`,
+    );
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Nearest station on load, Grove Street fallback. Also a live read.
+async function locateOnLoad() {
+  if (manualPick) return;
+  try {
+    const pos = await getLivePosition();
+    if (applyPosition(pos)) loadDepartures();
+  } catch (err) {
+    setStatus('Location unavailable — showing Grove Street');
+  }
 }
 
 // ---- init ----
@@ -273,6 +313,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeSheet();
 });
 $('refreshButton').addEventListener('click', loadDepartures);
+$('locateButton').addEventListener('click', locateNow);
 
 loadDepartures();
 locateOnLoad();

@@ -38,8 +38,8 @@ node server.js
 | File | What it does |
 | --- | --- |
 | `server.js` | Dependency-free Node server (built-in `http` + global `fetch`). Serves static files and `GET /api/departures?station=<CODE>`, which returns `{ station, updatedAt, destinations }` from the live feed. |
-| `index.html` | Board markup: header (station name, clock), station picker button, hero next-train section, `To New York` / `To New Jersey` groups, Refresh button, footer, station picker sheet. |
-| `app.js` | All client logic: fetching `/api/departures`, hero + group rendering, countdown ticking, stale-train rule, in-page station picker (localStorage), geolocation nearest-station on load. |
+| `index.html` | Board markup: header (station name, clock), station picker button, "Use my location" button, hero next-train section, `To New York` / `To New Jersey` groups, Refresh button, footer, station picker sheet. |
+| `app.js` | All client logic: fetching `/api/departures`, hero + group rendering, countdown ticking, stale-train rule, in-page station picker (localStorage), geolocation nearest-station on load and the "Use my location" button (live read, waits for the fresh fix before fetching). |
 | `styles.css` | Dark theme, near-black background, large type. Responsive: centred narrow column on wide screens. |
 | `README.md` | Human-facing docs: how to run, how the feed works, board rules. |
 | `screenshots/` | Board screenshots (desktop, Charm 480×480, picker) + `shoot.py`, the Playwright script that retakes them against a running server. |
@@ -74,6 +74,14 @@ against the live feed. Do not "improve" them without being asked.
    `localStorage` and wins over geolocation. Geolocation on load picks the
    nearest station only when no manual pick is stored; if geolocation is
    denied/unavailable, stay on Grove Street and say so briefly.
+8. **"Use my location" waits for a fresh fix (board v9).** The button does
+   a live geolocation read (`maximumAge: 0`, never a cached position) and
+   only fetches departures after the fresh position arrives — it must
+   never fetch from the stored station while a locate is pending. A fresh
+   locate wins over a stored manual pick. If the locate fails, the board
+   says so on screen ("Couldn't get your location — still showing …")
+   and keeps the old station; it fetches nothing and changes nothing.
+   The on-load locate (rule 7) is a live read too.
 
 ## How to verify it works
 

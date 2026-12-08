@@ -141,6 +141,12 @@ PORT=8080 node server.js
   pick is remembered in `localStorage` and wins over geolocation.
 - Geolocation on load picks the nearest station; if it is denied or
   unavailable, the board stays on Grove Street and says so.
+- **"Use my location" button:** taps it does a fresh live location read
+  (never a cached position) and only then loads that station's trains —
+  the board waits for the fresh fix instead of fetching from the old
+  station while the locate is still running. If the location can't be
+  read, it says so on screen and keeps showing the current station
+  rather than quietly pretending the old trains are fresh.
 
 ## 🗂️ Files
 

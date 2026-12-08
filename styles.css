@@ -252,6 +252,24 @@ body {
 
 .refresh:active { background: #2a2a2a; }
 
+/* Use my location — same shape as Refresh, sits under the picker */
+.locate {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.locate:active { background: #2a2a2a; }
+.locate:disabled { opacity: 0.5; cursor: default; }
+
 /* Footer */
 .board-foot {
   display: flex;
