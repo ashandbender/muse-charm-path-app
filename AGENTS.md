@@ -10,12 +10,10 @@ No framework, no build step, no npm dependencies.
 ## Clone and run
 
 ```bash
-git clone https://github.com/OWNER/grove-street-path.git
+git clone https://github.com/ashandscarlett/grove-street-path.git
 cd grove-street-path
 node server.js
 ```
-
-(Replace `OWNER` with the GitHub account the repo was pushed to.)
 
 - Requires **Node 18+** (`node --version` to check). No `npm install` — there
   are no dependencies.
