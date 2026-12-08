@@ -61,8 +61,7 @@ up with all 13 stations:
 
 ![Station picker on the Charm](screenshots/board-charm-picker.png)
 
-(Screenshots taken live at 1:07 AM — the trains are real, the hour is just
-quiet. 🌙)
+(Screenshots retaken live at 7:15 PM with real trains running. 🚇)
 
 ## ✨ Meet Scarlett
 
