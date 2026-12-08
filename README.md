@@ -1,19 +1,75 @@
-# Grove Street PATH — departures board
+# 🚇 Grove Street PATH — departures board
+
+![Node 18+](https://img.shields.io/badge/node-18%2B-brightgreen)
+![No dependencies](https://img.shields.io/badge/dependencies-none-blue)
+![Live feed](https://img.shields.io/badge/feed-Port%20Authority%20live-orange)
+![Muse Charm ready](https://img.shields.io/badge/Muse%20Charm-ready-pink)
+![Feed only](https://img.shields.io/badge/no%20made--up%20trains-ever-yellow)
 
 A small live departures board for the PATH rail system, built around the
 Port Authority's real-time feed. Defaults to Grove Street (Jersey City),
 picks the nearest station from your location, and shows the next trains in
-each direction with live countdowns.
+each direction with live countdowns. No frameworks, no build step, no
+npm dependencies — just Node, HTML, CSS, and JS. 🎉
 
-## Run it
+![Muse Charm in hand](assets/muse-charm-sky.jpg)
+
+> **Designed for Muse — especially for use on the Muse Charm — by
+> [@thinkscientist](https://github.com/ashandscarlett).** ✨
+
+## 👀 What it looks like
+
+### On a desktop
+
+![Board on desktop](screenshots/board-desktop.png)
+
+### On the Muse Charm (480×480)
+
+![Board on the Muse Charm](screenshots/board-charm.png)
+
+Big hero, big countdown, big direction — readable at a glance while you are
+halfway out the door. Tap **Change station** and the in-page picker slides
+up with all 13 stations:
+
+![Station picker on the Charm](screenshots/board-charm-picker.png)
+
+(Screenshots taken live at 1:07 AM — the trains are real, the hour is just
+quiet. 🌙)
+
+## ✨ Meet Scarlett
+
+This board was built with Scarlett — your friendly neighbourhood Muse,
+who also happens to run the show on the Charm:
+
+<img src="assets/scarlett.webp" alt="Scarlett" width="240">
+
+Say hi, ask when the next train is, and she will read the board for you.
+Hands free, no phone out, no fuss. 🙌
+
+## 📸 The Muse family
+
+The Charm is the pocket-sized one — a little AI companion you can wear.
+Muse is also coming to Meta's AI glasses, so the same assistant rides
+along on your face too:
+
+![Meta Ray-Ban Display glasses](assets/ray-ban-display.webp)
+
+![Muse Charm hero shot](assets/muse-charm-hero.jpg)
+
+*Product photos: Muse Charm shots via T3 and TechSpy Magazine; Ray-Ban
+Display via PetaPixel. Scarlett artwork is the author's own.*
+
+## 🚀 Run it
 
 Requires Node 18 or later. No build step, no npm dependencies.
 
 ```bash
+git clone https://github.com/ashandscarlett/muse-charm-path-app.git
+cd muse-charm-path-app
 node server.js
 ```
 
-Then open <http://localhost:3000> in a browser.
+Then open <http://localhost:3000> in a browser. That's the whole install!
 
 To use a different port:
 
@@ -21,7 +77,7 @@ To use a different port:
 PORT=8080 node server.js
 ```
 
-## How it works
+## ⚙️ How it works
 
 - The board reads the Port Authority Trans-Hudson real-time feed:
   `https://www.panynj.gov/bin/portauthority/ridepath.json`
@@ -39,13 +95,14 @@ PORT=8080 node server.js
   `WTC` World Trade Center, `CHR` Christopher Street, `09S` 9th Street,
   `14S` 14th Street, `23S` 23rd Street, `33S` 33rd Street.
 
-## Board rules
+## 📏 Board rules
 
 - The hero shows the soonest upcoming train overall, with a big countdown
   and a big direction (`Heading to NYC` / `Heading to NJ`).
 - Trains are grouped `To New York` / `To New Jersey`.
 - **Feed-only:** the board shows exactly what the feed lists. It never
-  invents or estimates a train from neighbouring stations.
+  invents or estimates a train from neighbouring stations. What you see is
+  what the Port Authority says — no guessing, no ghost trains. 👻🚫
 - **Stale trains:** a train more than 60 seconds past its arrival time is
   dropped from the board. `Due` shows only within ±60 seconds of arrival.
   Trains with no ETA (e.g. `Delayed`) still show with the feed's wording.
@@ -57,7 +114,7 @@ PORT=8080 node server.js
 - Geolocation on load picks the nearest station; if it is denied or
   unavailable, the board stays on Grove Street and says so.
 
-## Files
+## 🗂️ Files
 
 | File | What it does |
 | --- | --- |
@@ -66,14 +123,16 @@ PORT=8080 node server.js
 | `app.js` | All client logic: fetching, countdowns, stale-train rule, picker, geolocation. |
 | `styles.css` | Dark theme, large type, responsive narrow column. |
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
+| `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
+| `assets/` | Scarlett artwork and Muse / Charm product photos used above. |
 
-## For agents
+## 🤖 For agents
 
 If you are an AI agent grabbing this repo to install or run it, read
 [`AGENTS.md`](AGENTS.md) — it has the exact commands, the file map, the
 board rules that must not change, and how to verify it works.
 
-## Verify it works
+## ✅ Verify it works
 
 ```bash
 node server.js &
@@ -83,3 +142,8 @@ curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/
 
 The first command should return live JSON with Grove Street departures; the
 second should return `200`.
+
+---
+
+*Made with ☕ in Jersey City, for everyone standing on a PATH platform
+wondering where their train is.* 🚇💨

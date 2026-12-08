@@ -273,6 +273,8 @@ body {
   background: rgba(0, 0, 0, 0.7);
 }
 
+.sheet-backdrop[hidden] { display: none; }
+
 .sheet {
   width: 100%;
   max-width: 560px;
