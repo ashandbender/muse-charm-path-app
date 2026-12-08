@@ -8,12 +8,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="locating-overlay" id="locatingOverlay">
+  <p class="locating-text">Locating&hellip;</p>
+  <p class="locating-sub">Finding the nearest PATH station</p>
+</div>
 <main class="board">
   <header class="board-head">
     <h1 id="stationName">Grove Street</h1>
     <div class="clock" id="clock">--:--</div>
     <p class="status" id="statusLine"></p>
   </header>
+
+  <p class="fallback-banner" id="fallbackBanner" hidden></p>
 
   <button class="picker-button" id="pickerButton" type="button">
     <span class="picker-label">Change station</span>
@@ -49,7 +55,7 @@
 
   <footer class="board-foot">
     <span id="updatedLine">Port Authority PATH</span>
-    <span id="versionLine">board v9</span>
+    <span id="versionLine">board v10</span>
   </footer>
 </main>
 

@@ -232,6 +232,7 @@ function pickStation(code) {
   station = code;
   manualPick = true; // a manual pick wins over geolocation for this session
   localStorage.setItem(STORE_KEY, code);
+  hideFallbackBanner();
   setStatus(`Station picked by you · remembered`);
   closeSheet();
   loadDepartures();
@@ -280,26 +281,57 @@ async function locateNow() {
     // A fresh locate wins over a stored manual pick.
     manualPick = false;
     localStorage.removeItem(STORE_KEY);
+    hideFallbackBanner();
     applyPosition(pos);
     await loadDepartures(); // only now, with the fresh station set
   } catch (err) {
-    setStatus(
-      `Couldn't get your location — still showing ${stationByCode(station).name}. Check location permission and try again.`,
-    );
+    const msg = `Couldn't get your location — still showing ${stationByCode(station).name}. Check location permission and try again.`;
+    setStatus(msg);
+    showFallbackBanner(msg);
   } finally {
     btn.disabled = false;
   }
 }
 
-// Nearest station on load, Grove Street fallback. Also a live read.
-async function locateOnLoad() {
-  if (manualPick) return;
+// Fallback banner (board v10): an honest on-screen notice when the board
+// could not read the location and fell back to the remembered station.
+function showFallbackBanner(text) {
+  const b = $('fallbackBanner');
+  b.textContent = text;
+  b.hidden = false;
+}
+
+function hideFallbackBanner() {
+  $('fallbackBanner').hidden = true;
+}
+
+// Open-time auto-locate (board v10). Every time the board opens it first
+// shows a "Locating…" screen and takes a fresh live location read, then
+// loads the nearest station's trains. Nothing is fetched before the locate
+// resolves — the board must never show the remembered station's trains
+// while a locate is still pending. A fresh locate wins over a stored
+// manual pick. If the locate fails, fall back to the remembered station
+// (a stored manual pick, otherwise Grove Street), show an honest banner
+// saying so, and only then fetch departures.
+async function locateOnOpen() {
+  const overlay = $('locatingOverlay');
+  overlay.hidden = false;
   try {
     const pos = await getLivePosition();
-    if (applyPosition(pos)) loadDepartures();
+    // A fresh locate wins over a stored manual pick.
+    manualPick = false;
+    localStorage.removeItem(STORE_KEY);
+    hideFallbackBanner();
+    applyPosition(pos);
   } catch (err) {
-    setStatus('Location unavailable — showing Grove Street');
+    const s = stationByCode(station);
+    const msg = `Couldn't get your location — showing ${s.name} instead.`;
+    setStatus(msg);
+    showFallbackBanner(msg);
+  } finally {
+    overlay.hidden = true;
   }
+  await loadDepartures();
 }
 
 // ---- init ----
@@ -315,7 +347,12 @@ document.addEventListener('keydown', (e) => {
 $('refreshButton').addEventListener('click', loadDepartures);
 $('locateButton').addEventListener('click', locateNow);
 
-loadDepartures();
-locateOnLoad();
-setInterval(loadDepartures, REFRESH_MS);
 setInterval(render, 1000); // keep the clock and countdowns ticking
+
+// Open-time auto-locate first (board v10): the board shows "Locating…"
+// and takes a fresh live read before any departures are fetched. The
+// 30s refresh starts only after the locate has resolved, so the board
+// never fetches the remembered station's trains while a locate is pending.
+locateOnOpen().then(() => {
+  setInterval(loadDepartures, REFRESH_MS);
+});

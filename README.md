@@ -61,7 +61,7 @@ up with all 13 stations:
 
 ![Station picker on the Charm](screenshots/board-charm-picker.png)
 
-(Screenshots retaken live at 7:15 PM with real trains running. 🚇)
+(Screenshots retaken live at 7:40 PM with real trains running. 🚇)
 
 ## ✨ Meet Scarlett
 
@@ -137,9 +137,15 @@ PORT=8080 node server.js
   "No trains listed right now" note — the heading is never hidden.
 - Auto-refreshes every 30 seconds while open; the Refresh button forces one.
 - The station picker is an in-page list (no native `<select>`). A manual
-  pick is remembered in `localStorage` and wins over geolocation.
-- Geolocation on load picks the nearest station; if it is denied or
-  unavailable, the board stays on Grove Street and says so.
+  pick is remembered in `localStorage` — it wins within a session and is
+  what the board falls back to if the location can't be read.
+- **Open-time auto-locate (board v10):** every time you open the board,
+  it first shows a "Locating…" screen, takes a fresh live location read,
+  and only then loads the nearest station's trains. It never shows the
+  old station's trains while a locate is still running. If the location
+  can't be read, it falls back to your remembered station (or Grove
+  Street) and says so in a banner, rather than quietly pretending the
+  old trains are fresh.
 - **"Use my location" button:** taps it does a fresh live location read
   (never a cached position) and only then loads that station's trains —
   the board waits for the fresh fix instead of fetching from the old

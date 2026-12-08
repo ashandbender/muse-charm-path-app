@@ -348,3 +348,55 @@ body {
 }
 
 .station-list button .tick { color: var(--accent); }
+
+/* Open-time locating screen (board v10): covers the board until the fresh
+   location read resolves, so the board never shows the remembered
+   station's trains while a locate is still pending. */
+.locating-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.locating-overlay[hidden] { display: none; }
+
+.locating-text {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  animation: locating-pulse 1.2s ease-in-out infinite;
+}
+
+.locating-sub {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+@keyframes locating-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* Fallback banner (board v10): honest notice when the location could not
+   be read and the board fell back to the remembered station. */
+.fallback-banner {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #ffd479;
+  background: #2a2103;
+  border: 1px solid #5a4710;
+  border-radius: 12px;
+}
+
+.fallback-banner[hidden] { display: none; }
