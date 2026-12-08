@@ -10,8 +10,8 @@ No framework, no build step, no npm dependencies.
 ## Clone and run
 
 ```bash
-git clone https://github.com/ashandscarlett/grove-street-path.git
-cd grove-street-path
+git clone https://github.com/ashandscarlett/muse-charm-path-app.git
+cd muse-charm-path-app
 node server.js
 ```
 
