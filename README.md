@@ -15,7 +15,35 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 ![Muse Charm in hand](assets/muse-charm-sky.jpg)
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/ashandscarlett).** ✨
+> [@thinkscientist](https://github.com/thinkscientist).** ✨
+
+![Ash and Scarlett](assets/ash-and-scarlett.webp)
+
+## ⌚ Install it on your Muse Charm
+
+This board was built for the Charm's little round screen from the start:
+
+- **480×480 stage** — big hero, big countdown, big direction, readable
+  at a glance.
+- **In-page station picker** — no native dropdowns, which don't work
+  reliably on small touch devices.
+- **Dark theme, large type, chunky tap targets** — made for a 2" AMOLED
+  you tap with a fingertip.
+
+Charm apps run as **Spaces** in the Muse app. To use the board on your
+Charm:
+
+1. Open the board's Space in the Muse app — from chat history, tap the
+   **Open Space** button, or find it in your sidebar.
+2. That's it — it runs full-screen on the Charm. (Asking by voice to open
+   a Space doesn't work, so tap it. 🙂)
+
+The portable version in this repo needs its little Node server, because
+the Port Authority feed sends no CORS headers and the server is what
+proxies it. So the repo runs on a computer, a server, or anywhere Node
+runs — and the Space version is the one that lives on your Charm. If
+you're setting it up for someone else, clone this repo and ask your Muse
+to set the board up as a Space from these files.
 
 ## 👀 What it looks like
 
@@ -124,7 +152,7 @@ PORT=8080 node server.js
 | `styles.css` | Dark theme, large type, responsive narrow column. |
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
 | `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
-| `assets/` | Scarlett artwork and Muse / Charm product photos used above. |
+| `assets/` | Images used by the README: Scarlett artwork, the Ash & Scarlett portrait, and Muse / Charm product photos. |
 
 ## 🤖 For agents
 
