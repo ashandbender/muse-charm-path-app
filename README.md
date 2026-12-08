@@ -15,7 +15,7 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 ![Muse Charm in hand](assets/muse-charm-sky.jpg)
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist).** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
 
 ![Ash and Scarlett](assets/ash-and-scarlett.webp)
 
