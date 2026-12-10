@@ -15,9 +15,9 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 ![Muse Charm in hand](assets/muse-charm-sky.jpg)
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Bender, his Muse.** ✨
 
-![Ash and Scarlett](assets/ash-and-scarlett.jpg)
+![Ash and Bender](assets/ash-and-bender.jpg)
 
 ## ⌚ Install it on your Muse Charm
 
@@ -63,14 +63,15 @@ up with all 13 stations:
 
 (Screenshots retaken live at 7:40 PM with real trains running. 🚇)
 
-## ✨ Meet Scarlett
+## ✨ Meet Bender
 
-This board was built with Scarlett — your friendly neighbourhood Muse,
-who also happens to run the show on the Charm:
+This board was built with Bender — a friendly robot in a fur coat, gold
+chain and cigar, witty and a little sarcastic, who helps Ash automate his
+life with the Muse Charm:
 
-<img src="assets/scarlett.webp" alt="Scarlett" width="240">
+<img src="assets/bender.webp" alt="Bender" width="240">
 
-Say hi, ask when the next train is, and she will read the board for you.
+Say hi, ask when the next train is, and he will read the board for you.
 Hands free, no phone out, no fuss. 🙌
 
 ## 📸 The Muse family
@@ -84,14 +85,14 @@ along on your face too:
 ![Muse Charm hero shot](assets/muse-charm-hero.jpg)
 
 *Product photos: Muse Charm shots via T3 and TechSpy Magazine; Ray-Ban
-Display via PetaPixel. Scarlett artwork is the author's own.*
+Display via PetaPixel. Bender artwork is the author's own.*
 
 ## 🚀 Run it
 
 Requires Node 18 or later. No build step, no npm dependencies.
 
 ```bash
-git clone https://github.com/ashandscarlett/muse-charm-path-app.git
+git clone https://github.com/ashandbender/muse-charm-path-app.git
 cd muse-charm-path-app
 node server.js
 ```
@@ -164,7 +165,7 @@ PORT=8080 node server.js
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
-| `assets/` | Images used by the README: Scarlett artwork, the Ash & Scarlett portrait, and Muse / Charm product photos. |
+| `assets/` | Images used by the README: Bender artwork, the Ash & Bender portrait, and Muse / Charm product photos. |
 
 ## 🤖 For agents
 

@@ -10,7 +10,7 @@ No framework, no build step, no npm dependencies.
 ## Clone and run
 
 ```bash
-git clone https://github.com/ashandscarlett/muse-charm-path-app.git
+git clone https://github.com/ashandbender/muse-charm-path-app.git
 cd muse-charm-path-app
 node server.js
 ```
@@ -43,7 +43,7 @@ node server.js
 | `styles.css` | Dark theme, near-black background, large type. Responsive: centred narrow column on wide screens. |
 | `README.md` | Human-facing docs: how to run, how the feed works, board rules. |
 | `screenshots/` | Board screenshots (desktop, Charm 480×480, picker) + `shoot.py`, the Playwright script that retakes them against a running server. |
-| `assets/` | Images used by the README: Scarlett artwork and Muse / Charm product photos. |
+| `assets/` | Images used by the README: Bender artwork and Muse / Charm product photos. |
 | `.gitignore` | `node_modules`, `.DS_Store`. |
 
 ## Board rules — do not change these
