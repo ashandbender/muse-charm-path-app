@@ -17,7 +17,6 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 > **Designed for Muse — especially for use on the Muse Charm — by
 > [@thinkscientist](https://github.com/thinkscientist) and Bender, his Muse.** ✨
 
-![Ash and Bender](assets/ash-and-bender-avatar.jpg)
 
 ## ⌚ Install it on your Muse Charm
 
