@@ -62,11 +62,11 @@ up with all 13 stations:
 
 (Screenshots retaken live at 7:40 PM with real trains running. 🚇)
 
-## ✨ Meet Scarlett
+## ✨ Meet Scarlet
 
-This board was built with Scarlett — a friendly Muse in a Tomb Raider outfit, warm, intelligent and playful, who helps Ash automate his life with the Muse Charm:
+This board was built with Scarlet, a friendly and playful Muse agent.
 
-<img src="assets/scarlet-typing.jpg" alt="Scarlett" width="240">
+<img src="assets/scarlet-typing.jpg" alt="Scarlet" width="240">
 
 Say hi, ask when the next train is, and she will read the board for you.
 Hands free, no phone out, no fuss. 🙌
