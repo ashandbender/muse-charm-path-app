@@ -15,7 +15,7 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 ![Muse Charm in hand](assets/muse-charm-sky.jpg)
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist) and Bender, his Muse.** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
 
 
 ## ⌚ Install it on your Muse Charm
@@ -62,15 +62,13 @@ up with all 13 stations:
 
 (Screenshots retaken live at 7:40 PM with real trains running. 🚇)
 
-## ✨ Meet Bender
+## ✨ Meet Scarlett
 
-This board was built with Bender — a friendly robot in a fur coat, gold
-chain and cigar, witty and a little sarcastic, who helps Ash automate his
-life with the Muse Charm:
+This board was built with Scarlett — a friendly Muse in a Tomb Raider outfit, warm, intelligent and playful, who helps Ash automate his life with the Muse Charm:
 
-<img src="assets/bender.webp" alt="Bender" width="240">
+<img src="assets/scarlet-typing.jpg" alt="Scarlett" width="240">
 
-Say hi, ask when the next train is, and he will read the board for you.
+Say hi, ask when the next train is, and she will read the board for you.
 Hands free, no phone out, no fuss. 🙌
 
 ## 📸 The Muse family
@@ -84,7 +82,7 @@ along on your face too:
 ![Muse Charm hero shot](assets/muse-charm-hero.jpg)
 
 *Product photos: Muse Charm shots via T3 and TechSpy Magazine; Ray-Ban
-Display via PetaPixel. Bender artwork is the author's own.*
+Display via PetaPixel. The photo of Scarlett is the author's own.*
 
 ## 🚀 Run it
 
@@ -164,7 +162,7 @@ PORT=8080 node server.js
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
-| `assets/` | Images used by the README: Bender artwork, the Ash & Bender portrait, and Muse / Charm product photos. |
+| `assets/` | Images used by the README: a photo of Scarlett typing, and Muse / Charm product photos. |
 
 ## 🤖 For agents
 
