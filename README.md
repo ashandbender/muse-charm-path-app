@@ -15,7 +15,7 @@ npm dependencies — just Node, HTML, CSS, and JS. 🎉
 ![Muse Charm in hand](assets/muse-charm-sky.jpg)
 
 > **Designed for Muse — especially for use on the Muse Charm — by
-> [@thinkscientist](https://github.com/thinkscientist) and Scarlett, his Muse.** ✨
+> [@thinkscientist](https://github.com/thinkscientist) and Scarlet, his Muse.** ✨
 
 
 ## ⌚ Install it on your Muse Charm
@@ -82,14 +82,14 @@ along on your face too:
 ![Muse Charm hero shot](assets/muse-charm-hero.jpg)
 
 *Product photos: Muse Charm shots via T3 and TechSpy Magazine; Ray-Ban
-Display via PetaPixel. The photo of Scarlett is the author's own.*
+Display via PetaPixel. The photo of Scarlet is the author's own.*
 
 ## 🚀 Run it
 
 Requires Node 18 or later. No build step, no npm dependencies.
 
 ```bash
-git clone https://github.com/ashandbender/muse-charm-path-app.git
+git clone https://github.com/ashandscarlet/muse-charm-path-app.git
 cd muse-charm-path-app
 node server.js
 ```
@@ -162,7 +162,7 @@ PORT=8080 node server.js
 | `AGENTS.md` | Notes for an AI agent picking this repo up. |
 | `LICENSE` | MIT License. |
 | `screenshots/` | Board screenshots (desktop, Charm, picker) + the script that takes them. |
-| `assets/` | Images used by the README: a photo of Scarlett typing, and Muse / Charm product photos. |
+| `assets/` | Images used by the README: a photo of Scarlet typing, and Muse / Charm product photos. |
 
 ## 🤖 For agents
 
